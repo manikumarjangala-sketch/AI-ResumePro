@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Premium Resume Builder</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="logo">
+            <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i> 
+            <span class="logo-text">AI Resume<span class="accent">Pro</span></span>
+        </div>
+        <div class="history-controls">
+            <button id="btn-undo" title="Undo"><i class="fa-solid fa-rotate-left"></i></button>
+            <button id="btn-redo" title="Redo"><i class="fa-solid fa-rotate-right"></i></button>
+            <button id="btn-reset" title="Reset Resume" class="btn-danger-icon"><i class="fa-solid fa-trash-can"></i></button>
+            <span class="auto-save-tag"><i class="fa-solid fa-cloud-arrow-up"></i> Auto Saved</span>
+        </div>
+        <div class="controls">
+            <button id="theme-toggle" class="btn-secondary"><i class="fa-solid fa-moon"></i> Dark Mode</button>
+            <button id="download-pdf-btn" class="btn-primary"><i class="fa-solid fa-file-pdf"></i> Download PDF</button>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="input-panel">
+            
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-user"></i> Personal Details</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="input-name">Full Name</label>
+                        <input type="text" id="input-name">
+                    </div>
+                    <div class="form-group-grid">
+                        <div class="form-group">
+                            <label for="input-title">Job Title</label>
+                            <input type="text" id="input-title">
+                        </div>
+                        <div class="form-group">
+                            <label for="input-email">Email</label>
+                            <input type="email" id="input-email">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Profile Photo</label>
+                        <div class="file-upload-wrapper">
+                            <input type="file" id="profile-image" accept="image/*">
+                            <label for="profile-image" class="file-upload-btn">
+                                <i class="fa-solid fa-camera"></i> Choose Photo
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-file-lines"></i> Professional Summary</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <textarea id="input-summary" rows="4" placeholder="Write a brief overview of your professional background and core strengths..."></textarea>
+                    </div>
+                    <button class="btn-ai" id="generate-summary">
+                        <i class="fa-solid fa-robot"></i> AI Generate Summary
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-brain"></i> Skills & Capabilities</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Add Skills (Comma separated)</label>
+                        <input type="text" id="input-skills">
+                    </div>
+                    <div class="ai-suggestions-box">
+                        <p class="suggestion-title"><i class="fa-solid fa-lightbulb"></i> Smart AI Suggestions:</p>
+                        <div id="ai-chips" class="chips-container">
+                            <span class="chip">+ TypeScript</span>
+                            <span class="chip">+ REST APIs</span>
+                            <span class="chip">+ Docker</span>
+                            <span class="chip">+ AWS</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-briefcase"></i> Work Experience</h3>
+                </div>
+                <div class="card-body">
+                    <div id="experience-container">
+                        <div class="dynamic-entry">
+                            <div class="form-group">
+                                <label>Company & Role</label>
+                                <input type="text" id="input-exp-title">
+                            </div>
+                            <div class="form-group">
+                                <label>Description / Core Achievements</label>
+                                <textarea id="input-exp-desc" rows="3"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <button id="add-exp" class="btn-secondary-dashed">
+                        <i class="fa-solid fa-plus"></i> Add New Work Experience
+                    </button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>University / School</label>
+                        <input type="text" id="college">
+                    </div>
+                    <div class="form-group-grid">
+                        <div class="form-group">
+                            <label>Degree</label>
+                            <input type="text" id="degree">
+                        </div>
+                        <div class="form-group">
+                            <label>Duration / Year</label>
+                            <input type="text" id="year">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3><i class="fa-solid fa-code"></i> Projects</h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label>Project Name</label>
+                        <input type="text">
+                    </div>
+                    <div class="form-group">
+                        <label>Description</label>
+                        <textarea  rows="2"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>GitHub / Live Link</label>
+                        <input type="text">
+                    </div>
+                    <button class="btn-secondary-dashed"><i class="fa-solid fa-plus"></i> Add Project</button>
+                </div>
+            </div>
+
+            <div class="form-group-grid">
+                <div class="card">
+                    <div class="card-header"><h3><i class="fa-solid fa-certificate"></i> Certifications</h3></div>
+                    <div class="card-body">
+                        <input type="text" class="mb-2" placeholder="AWS Cloud Practitioner">
+                        <input type="text" placeholder="Google Cloud Skill Badge">
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header"><h3><i class="fa-solid fa-language"></i> Languages</h3></div>
+                    <div class="card-body">
+                        <input type="text" placeholder="English, Telugu, Hindi">
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h3><i class="fa-solid fa-heart"></i> Interests</h3></div>
+                <div class="card-body">
+                    <input type="text" placeholder="Coding, Cricket, Reading">
+                </div>
+            </div>
+
+            <div class="data-operations">
+                <button id="btn-import" class="btn-small"><i class="fa-solid fa-file-import"></i> Import JSON</button>
+                <button id="btn-export" class="btn-small"><i class="fa-solid fa-file-export"></i> Export JSON</button>
+            </div>
+
+        </section>
+
+        <section class="preview-panel">
+            <div class="preview-sticky-wrapper">
+                
+                <div class="customize-bar">
+                    <div class="setting-group">
+                        <label><i class="fa-solid fa-layer-group"></i> Template Structure</label>
+                        <select id="template-selector" class="premium-select">
+                            <option value="template-modern">Modern Minimal</option>
+                            <option value="template-elegant">Elegant Editorial</option>
+                            <option value="template-corporate">Corporate Traditional</option>
+                            <option value="template-ats">ATS Friendly Pro</option>
+                            <option value="template-creative">Creative Gradient</option>
+                            <option value="template-glass">Glassmorphism UI</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-group">
+                        <label><i class="fa-solid fa-palette"></i> Branding Accent</label>
+                        <div class="color-picker">
+                            <button class="color-swatch active" data-color="#4F46E5" style="background: #4F46E5;"></button>
+                            <button class="color-swatch" data-color="#16A34A" style="background: #16A34A;"></button>
+                            <button class="color-swatch" data-color="#DC2626" style="background: #DC2626;"></button>
+                            <button class="color-swatch" data-color="#EA580C" style="background: #EA580C;"></button>
+                            <button class="color-swatch" data-color="#0891B2" style="background: #0891B2;"></button>
+                        </div>
+                    </div>
+
+                    <div class="view-switcher">
+                        <button class="view-btn active" title="Desktop View"><i class="fa-solid fa-desktop"></i></button>
+                        <button class="view-btn" title="Tablet View"><i class="fa-solid fa-tablet-screen-button"></i></button>
+                        <button class="view-btn" title="Mobile View"><i class="fa-solid fa-mobile-screen-button"></i></button>
+                    </div>
+                </div>
+
+                <div class="ai-analytics-card">
+                    <div class="score-section">
+                        <div class="score-circle-wrapper">
+                            <div class="score-circle">85%</div>
+                        </div>
+                        <div class="score-details">
+                            <h4>ATS Optimization Score</h4>
+                            <div class="progress-bar-container">
+                                <div id="score-bar" style="width: 85%;"></div>
+                            </div>
+                        </div>
+                        <button class="btn-ai-sparkle"><i class="fa-solid fa-wand-magic-sparkles"></i> Scan</button>
+                    </div>
+                    <ul id="analysis-list">
+                        <li><i class="fa-solid fa-circle-exclamation text-warning"></i> Add metrics to impact descriptors.</li>
+                        <li><i class="fa-solid fa-circle-check text-success"></i> GitHub link active and mapped.</li>
+                        <li><i class="fa-solid fa-circle-exclamation text-info"></i> Summary can be made more concise.</li>
+                    </ul>
+                </div>
+
+                <div class="action-toolbar">
+                    <button class="action-btn"><i class="fa-solid fa-print"></i> Print</button>
+                    <button class="action-btn"><i class="fa-solid fa-share-nodes"></i> Share</button>
+                    <button class="action-btn"><i class="fa-solid fa-link"></i> Copy Link</button>
+                    <button class="action-btn"><i class="fa-solid fa-file-word"></i> DOCX</button>
+                </div>
+
+                <div class="resume-scroll-container">
+                    <div id="resume-preview" class="resume-paper template-modern">
+                        
+                        <div class="resume-header">
+                            <div class="header-main">
+                                <h1 id="view-name">mani</h1>
+                                <p id="view-title" class="resume-subtitle">Full Stack Developer</p>
+                                <div class="resume-contact-grid">
+                                    <span id="view-email"><i class="fa-solid fa-envelope"></i> manikumarjangala@gmail.com</span>
+                                    <span><i class="fa-solid fa-location-dot"></i> India</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="resume-body">
+                            <div class="resume-section">
+                                <h3 class="section-title">Professional Summary</h3>
+                                <p>Dynamic and results-driven Software Engineer with extensive expertise design-engineering robust modern web frameworks. Efficient at crafting high throughput clean microservices.</p>
+                            </div>
+
+                            <div class="resume-section">
+                                <h3 class="section-title">Experience</h3>
+                                <div class="resume-item">
+                                    <div class="item-header">
+                                        <strong>Senior Dev at TechCorp</strong>
+                                        <span class="item-date">2026 - Present</span>
+                                    </div>
+                                    <p>Led an agile engineering cohort of 5 to architect and rebuild core low latency e-commerce architectures scaling dynamic transactions seamlessly.</p>
+                                </div>
+                                <h1 class="gradient-text">
+                                    AI Resume Builder
+                                </h1>    
+                            </div>
+
+                            <div class="resume-section">
+                                <h3 class="section-title">Skills Overview</h3>
+                                <div class="skills-visual-grid">
+                                    <div class="skill-row"><span>HTML5</span><div class="bar-fill" style="width:95%"></div></div>
+                                    <div class="skill-row"><span>CSS3 Premium</span><div class="bar-fill" style="width:90%"></div></div>
+                                    <div class="skill-row"><span>JavaScript</span><div class="bar-fill" style="width:85%"></div></div>
+                                    <div class="skill-row"><span>React Architecture</span><div class="bar-fill" style="width:80%"></div></div>
+                                    <div class="skill-row"><span>Node.js Backend</span><div class="bar-fill" style="width:75%"></div></div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-grid">
+
+            <!-- Brand -->
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    <h2>AI Resume <span>Pro</span></h2>
+                </div>
+
+                <p>
+                    Build ATS-friendly, modern, and professional resumes in
+                    minutes with AI-powered suggestions, premium templates,
+                    and one-click export.
+                </p>
+
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                </div>
+            </div>
+
+            <!-- Product -->
+            <div class="footer-section">
+                <h3>Product</h3>
+
+                <ul>
+                    <li><a href="#">Resume Builder</a></li>
+                    <li><a href="#">Cover Letter</a></li>
+                    <li><a href="#">AI Resume Writer</a></li>
+                    <li><a href="#">ATS Checker</a></li>
+                    <li><a href="#">Resume Templates</a></li>
+                </ul>
+            </div>
+
+            <!-- Resources -->
+            <div class="footer-section">
+                <h3>Resources</h3>
+
+                <ul>
+                    <li><a href="#">Career Tips</a></li>
+                    <li><a href="#">Interview Questions</a></li>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">Support Center</a></li>
+                </ul>
+            </div>
+
+            <!-- Company -->
+            <div class="footer-section">
+                <h3>Company</h3>
+
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Feedback</a></li>
+                </ul>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+
+                <p>Get resume tips, AI updates and premium templates.</p>
+
+                <form class="newsletter">
+                    <input type="email" placeholder="Enter your email">
+                    <button type="submit">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+
+                <div class="footer-badges">
+                    <span><i class="fa-solid fa-shield-halved"></i> Secure</span>
+                    <span><i class="fa-solid fa-bolt"></i> Fast</span>
+                    <span><i class="fa-solid fa-cloud"></i> Cloud Sync</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <p>
+                © 2026 AI Resume Pro. All Rights Reserved.
+            </p>
+
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Terms</a>
+                <a href="#">Cookies</a>
+                <a href="#">Licenses</a>
+            </div>
+
+        </div>
+
+    </div>
+</footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
